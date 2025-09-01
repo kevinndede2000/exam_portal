@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+</head>
+<body>
+<h2>Teacher Dashboard</h2>
+<p><a href="/logout">Logout</a></p>
+
+<h3>Students</h3>
+<table border="1">
+<tr><th>Adm No</th><th>Name</th><th>Form</th><th>Actions</th></tr>
+{% for s in students %}
+<tr>
+    <td>{{ s.adm_no }}</td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.form }}</td>
+    <td>
+        <a href="/marks/{{ s.adm_no }}">Submit Marks</a> | 
+        <a href="/report/{{ s.adm_no }}">View Report</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>

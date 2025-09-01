@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report - {{ student.name }}</title>
+</head>
+<body>
+<h2>Report for {{ student.name }}</h2>
+<p>Adm No: {{ student.adm_no }}</p>
+<p>Form: {{ student.form }}</p>
+<p>Stream: {{ student.stream }}</p>
+<p>Total: {{ student.total }}</p>
+<p>Average: {{ student.average }}</p>
+<p>Rank: {{ student.rank }}</p>
+
+<h3>Marks</h3>
+<table border="1">
+    <tr>
+        <th>Subject Type</th>
+        <th>Subject</th>
+        <th>Score</th>
+        <th>Comment</th>
+        <th>Sentiment</th>
+    </tr>
+    {% for t in ['compulsory','optional'] %}
+        {% if t in student %}
+            {% for sub, info in student[t].items() %}
+            <tr>
+                <td>{{ t }}</td>
+                <td>{{ sub }}</td>
+                <td>{{ info.score }}</td>
+                <td>{{ info.comment }}</td>
+                <td>{{ info.sentiment }}</td>
+            </tr>
+            {% endfor %}
+        {% endif %}
+    {% endfor %}
+</table>
+
+<a href="{{ url_for('views.report_pdf', adm_no=student.adm_no) }}">Download PDF</a> | 
+<a href="{{ url_for('views.dashboard') }}">Back</a>
+</body>
+</html>

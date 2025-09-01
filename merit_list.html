@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Merit List</title>
+</head>
+<body>
+<h2>Merit List</h2>
+<form method="POST">
+    <label>Form:</label><input type="text" name="form">
+    <label>Stream:</label><input type="text" name="stream">
+    <button type="submit">Filter</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>Rank</th>
+        <th>Adm No</th>
+        <th>Name</th>
+        <th>Form</th>
+        <th>Stream</th>
+        <th>Total</th>
+    </tr>
+    {% for s in students %}
+    <tr>
+        <td>{{ s.rank }}</td>
+        <td>{{ s.adm_no }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.form }}</td>
+        <td>{{ s.stream }}</td>
+        <td>{{ s.total }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="{{ url_for('views.merit_pdf') }}?form={{ form }}&stream={{ stream }}">Download PDF</a>
+<br>
+<a href="{{ url_for('views.dashboard') }}">Back</a>
+</body>
+</html>

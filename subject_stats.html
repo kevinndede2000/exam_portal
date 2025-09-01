@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subject Stats</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<h2>Subject Stats</h2>
+<canvas id="chart" width="800" height="400"></canvas>
+
+<script>
+const subjects = {{ subjects|tojson }};
+const stats = {{ stats|tojson }};
+const labels = subjects;
+const means = subjects.map(s => stats[s].mean);
+const highest = subjects.map(s => stats[s].highest);
+const lowest = subjects.map(s => stats[s].lowest);
+
+const data = {
+    labels: labels,
+    datasets: [
+        { label: 'Mean', data: means, backgroundColor: 'rgba(75, 192, 192, 0.5)' },
+        { label: 'Highest', data: highest, backgroundColor: 'rgba(54, 162, 235, 0.5)' },
+        { label: 'Lowest', data: lowest, backgroundColor: 'rgba(255, 99, 132, 0.5)' }
+    ]
+};
+
+const config = { type: 'bar', data: data, options: { responsive: true } };
+new Chart(document.getElementById('chart'), config);
+</script>
+
+<a href="{{ url_for('views.dashboard') }}">Back</a>
+</body>
+</html>

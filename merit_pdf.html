@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Merit List PDF</title>
+</head>
+<body>
+<h2>Merit List</h2>
+<table border="1" cellspacing="0" cellpadding="5">
+    <tr>
+        <th>Rank</th>
+        <th>Adm No</th>
+        <th>Name</th>
+        <th>Form</th>
+        <th>Stream</th>
+        <th>Total</th>
+    </tr>
+    {% for s in students %}
+    <tr>
+        <td>{{ s.rank }}</td>
+        <td>{{ s.adm_no }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.form }}</td>
+        <td>{{ s.stream }}</td>
+        <td>{{ s.total }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submit Marks</title>
+</head>
+<body>
+<h2>Submit Marks for {{ student.name }}</h2>
+<form method="POST">
+    <label>Type:</label>
+    <select name="subject_type">
+        <option value="compulsory">Compulsory</option>
+        <option value="optional">Optional</option>
+    </select><br>
+
+    <label>Subject:</label>
+    <select name="subject" required>
+        <optgroup label="Compulsory">
+            {% for sub in compulsory %}
+            <option value="{{ sub }}">{{ sub }}</option>
+            {% endfor %}
+        </optgroup>
+        <optgroup label="Optional">
+            {% for sub in optional %}
+            <option value="{{ sub }}">{{ sub }}</option>
+            {% endfor %}
+        </optgroup>
+    </select><br>
+
+    <label>Score:</label><input type="number" name="score" required><br>
+    <label>Comment:</label><input type="text" name="comment"><br>
+    <button type="submit">Submit</button>
+</form>
+<a href="{{ url_for('views.dashboard') }}">Back</a>
+</body>
+</html>

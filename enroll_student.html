@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enroll Student</title>
+</head>
+<body>
+<h2>Enroll Student</h2>
+<form method="POST">
+    <label>Adm No:</label><input type="text" name="adm_no" required><br>
+    <label>Name:</label><input type="text" name="name" required><br>
+    <label>Form:</label><input type="text" name="form" required><br>
+    <label>Stream:</label><input type="text" name="stream" required><br>
+    <button type="submit">Enroll</button>
+</form>
+{% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+<a href="{{ url_for('views.dashboard') }}">Back</a>
+</body>
+</html>
